@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+:root.light {
+  --color-void: #faf8f4;
+  --color-surface: #ffffff;
+  --color-elevated: #ffffff;
+  --color-ink: #1c1a20;
+  --color-muted: #6b6575;
+  --color-line: #e5e1da;
+  --color-gold: #c6842a;
+  --color-gold-soft: #f1e2c8;
+  --color-crimson: #b23a31;
+}
+
+:root.dark {
+  --color-void: #0b0a0c;
+  --color-surface: #16141a;
+  --color-elevated: #1e1b23;
+  --color-ink: #f2efe9;
+  --color-muted: #9c96a8;
+  --color-line: #2a2732;
+  --color-gold: #e8a93b;
+  --color-gold-soft: #3a2f18;
+  --color-crimson: #d5564a;
+}
+
+* {
+  border-color: var(--color-line);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-void);
+  color: var(--color-ink);
+  font-family: "Inter", system-ui, sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-void);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-line);
+  border-radius: 999px;
+}
+
+.focus-ring {
+  outline: none;
+}
+.focus-ring:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+/* Horizontal shelf: scroll-snap row used across homepage sections */
+.shelf {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  padding-bottom: 0.5rem;
+}
+.shelf::-webkit-scrollbar {
+  height: 6px;
+}
+.shelf > * {
+  scroll-snap-align: start;
+  flex-shrink: 0;
+}
+
+/* Ticket-notch signature on media cards: a soft perforated edge along the top */
+.ticket-notch {
+  position: relative;
+}
+.ticket-notch::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background-image: radial-gradient(circle, var(--color-void) 1.5px, transparent 1.6px);
+  background-size: 10px 3px;
+  background-repeat: repeat-x;
+  background-position: center;
+  opacity: 0.6;
+}
+
+.skeleton {
+  background: linear-gradient(
+    100deg,
+    var(--color-elevated) 30%,
+    var(--color-line) 50%,
+    var(--color-elevated) 70%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Gold shimmer sweep used on the brand wordmark on hover/focus */
+.brand-shimmer {
+  background: linear-gradient(
+    100deg,
+    var(--color-gold) 20%,
+    #fbe7bd 40%,
+    var(--color-gold) 60%
+  );
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.brand-shimmer:hover,
+.brand-shimmer:focus-visible {
+  animation: shimmer_text 2.2s linear infinite;
+}
