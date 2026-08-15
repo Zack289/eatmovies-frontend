@@ -158,7 +158,7 @@ export const AddEditMediaModal = ({
         : await mediaService.create(payload);
       showToast(isEdit ? "Changes saved." : "Added to eatMovies.", "success");
       onSaved(res.data.data);
-      onClose();
+      resetForm();
     } catch (err) {
       setError(getErrorMessage(err));
     } finally {
